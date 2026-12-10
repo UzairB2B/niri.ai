@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>niri.ai – Complaint Register</title>
+<script src="https://js.puter.com/v2/"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sb:#f7f7f8;--ink:#1f2328;--mut:#6b7280;--ln:#e5e7eb;--ac:#0b3a75;--u:#f1f3f5;--red:#b42318}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,'Noto Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:flex;height:100vh;height:100dvh}.sp{flex:1}
+.sb{width:272px;background:var(--sb);border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:12px;flex-shrink:0;overflow:auto}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;padding:6px 8px 12px}.brand small{font-weight:400;color:var(--mut);font-size:.72rem}
+.nb{display:block;text-decoration:none;color:var(--ink);font-size:.9rem;width:100%;padding:10px 12px;border:1px solid var(--ln);background:#fff;border-radius:10px;font-weight:600;text-align:left}.nb:hover{background:#eef0f2}
+.hl{flex:1;min-height:90px;overflow:auto;margin:12px 0}h4{margin:6px 8px;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.hi{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem}.hi:hover,.hi.on{background:#e9ebee}
+.hi span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi button{opacity:0;border:0;background:none;color:var(--mut)}.hi:hover button{opacity:1}
+.sb input{width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;font:inherit;font-size:.85rem;background:#fff}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}.tb{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.sel{padding:6px 10px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:inherit;font-size:.9rem}
+.sb.hide{display:none}.brand .ic{font-size:1.5rem;line-height:1}#chat{flex:1;overflow-y:auto;padding:4px 16px 24px}.col{max-width:760px;margin:0 auto}
+.m{display:flex;gap:12px;margin:20px 0;animation:in .25s ease}.m.u{justify-content:flex-end;align-items:flex-start;gap:6px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:.9rem;flex-shrink:0}
+.a .b{line-height:1.65;min-width:0;flex:1}.u .b{background:var(--u);padding:10px 16px;border-radius:18px;max-width:80%;white-space:pre-wrap;word-break:break-word}
+.ed{opacity:0;border:0;background:none;color:var(--mut)}.m.u:hover .ed{opacity:1}@media(hover:none){.ed{opacity:.7}}
+.hint{color:var(--mut);font-size:.85rem;margin-top:4px;white-space:pre-line}.cards .auto{grid-column:1/-1;background:#eef4fc;border-color:#b6cdee}.b ul{padding-left:20px;margin:6px 0}.b li{margin-bottom:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button,.dh button{border:1px solid var(--ln);background:#fff;border-radius:18px;padding:6px 14px;font-size:.9rem}.chips button:hover,.dh button:hover{background:var(--u)}
+button.pri{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+.gap{white-space:pre-wrap;background:var(--sb);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.alert{border:1px solid var(--red);background:#fef3f2;color:#7a271a;padding:10px 12px;border-radius:10px}
+.doc{border:1px solid var(--ln);border-radius:14px;margin:10px 0;overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:var(--sb);border-bottom:1px solid var(--ln);font-weight:600;font-size:.9rem}.dh .ac{display:flex;gap:6px;flex-wrap:wrap}.dh button{padding:4px 12px;font-size:.82rem}
+.doc textarea{width:100%;min-height:380px;border:0;padding:16px;font-family:'Noto Serif','Noto Serif Devanagari',serif;line-height:1.7;font-size:.95rem;resize:vertical;outline:0;display:block}
+.wel{text-align:center;padding:5vh 0 0}.wl{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:1.6rem}
+.wel h1{font-size:clamp(1.5rem,4vw,2rem);margin:.2em 0}.wel p{color:var(--mut);max-width:54ch;margin:0 auto 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;text-align:left}
+.cards button{border:1px solid var(--ln);background:#fff;border-radius:14px;padding:14px 16px}.cards button:hover{background:var(--sb);border-color:#cfd4da}.cards b{display:block}.cards span{color:var(--mut);font-size:.85rem}
+.why{margin-top:20px;text-align:left;border:1px solid var(--ln);border-radius:14px;padding:12px 16px;font-size:.9rem}.why summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border-bottom:1px solid var(--ln);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.cp{padding:0 16px calc(10px + env(safe-area-inset-bottom,0px))}.box{max-width:760px;margin:0 auto;border:1px solid var(--ln);border-radius:24px;padding:10px 12px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
+.box textarea{width:100%;border:0;outline:0;resize:none;font:inherit;max-height:160px;padding:4px 6px;background:transparent;display:block}
+.tools{display:flex;gap:4px;align-items:center}.ic{width:36px;height:36px;border-radius:50%;border:0;background:transparent;font-size:1.05rem}.ic:hover:not(:disabled){background:var(--u)}.ic:disabled{opacity:.35}
+.snd{background:var(--ac)!important;color:#fff}.snd:disabled{background:#d1d5db!important;opacity:1}
+.ft{text-align:center;color:var(--mut);font-size:.75rem;margin-top:8px}
+.strip{display:flex;gap:10px;flex-wrap:wrap}.strip:not(:empty){margin-bottom:8px}.th{position:relative;width:88px}.th img{width:88px;height:64px;object-fit:cover;border-radius:8px}
+.th input{width:100%;font-size:.7rem;border:1px solid var(--ln);border-radius:6px;padding:2px 4px;margin-top:3px}.th button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#111;color:#fff;font-size:.7rem}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9ca3af;animation:bn 1.2s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:20px;display:none;z-index:50;font-size:.9rem}
+#print{display:none}
+@media(max-width:820px){.sb{position:fixed;inset:0 auto 0 0;z-index:20;transform:translateX(-100%);transition:.2s}.sb.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}#menu{display:inline-block}}
+@media print{body>*:not(#print){display:none!important}#print{display:block;font-family:'Noto Serif','Noto Serif Devanagari',serif;color:#000;font-size:12pt}#print .lh{text-align:center;border-bottom:2px solid #000;margin-bottom:14px;padding-bottom:6px;font-weight:700;font-size:15pt}#print pre{white-space:pre-wrap;font:inherit;line-height:1.6}#print img{max-width:100%;max-height:300px}#print .ap{page-break-before:always}}
+</style></head><body>
+<div class="app"><aside class="sb" id="sb"><div class="brand">⚖ niri.ai<small>Complaint Register</small><span class="sp"></span><button class="ic" onclick="tgl()" aria-label="Close sidebar" title="Close">‹</button></div><button class="nb" id="nb" onclick="newC()"></button>
+<a class="nb" href="index.html#register" style="margin-top:6px">💍 Register / QR jewellery</a>
+<h4>People finder</h4><a class="nb" href="index.html">🔎 Find a person / QR card</a><a class="nb" href="admin.html" style="margin-top:6px">🔐 Admin login</a>
+<div class="hl"><h4 id="hh"></h4><div id="hist"></div></div><h4 id="oh"></h4><input id="org" placeholder="ABC College Help-Desk" oninput="localStorage.setItem('lawx_org',this.value)"></aside>
+<div class="mn"><div class="tb"><button class="ic" id="menu" onclick="tgl()" aria-label="Menu">☰</button><b>niri.ai</b> <span style="color:var(--mut);font-size:.8rem">Complaint Register</span><div class="sp"></div><select id="ul" class="sel" onchange="setLang(this.value)" aria-label="Language"></select></div>
+<div id="chat"><div class="col" id="col"></div></div>
+<div class="cp"><div class="box"><div class="strip" id="strip"></div><textarea id="in" rows="1"></textarea>
+<div class="tools"><button class="ic" id="b1" onclick="f1.click()" aria-label="Upload">📎</button><button class="ic" id="b2" onclick="f2.click()" aria-label="Camera">📷</button><button class="ic" onclick="mic()" aria-label="Voice">🎤</button><span class="sp"></span><button class="ic snd" id="sd" onclick="send()" aria-label="Send">➤</button></div></div><div class="ft" id="ft"></div></div></div></div>
+<input type="file" id="f1" accept="image/*" multiple hidden><input type="file" id="f2" accept="image/*" capture="environment" hidden><div id="toast"></div><div id="print"></div>
+<script>
+const $=s=>document.querySelector(s);
+const T={
+en:{home:'Home',newc:'+ New complaint',hist:'Saved on this device',org:'Institution letterhead',title:'Write a complaint that is complete, formal and legally accurate.',lead:'Choose where you are complaining. niri.ai asks one question at a time, checks for gaps, drafts using current Indian law (BNS / BNSS), and tells you where to file and what to do next.',pick:'Who are you complaining to?',why:'Why niri.ai instead of a general chatbot?',next:'Next',back:'Back',skip:'Skip',review:'Review your answers',smart:'AI gap check',draft:'Draft complaint',drafting:'Drafting…',pdf:'Save as PDF / Print',copy:'Copy',wa:'Share on WhatsApp',empty:'No saved complaints yet.',upl:'Upload photo',cam:'Capture photo',desc:'Describe this photo',of:'of',saved:'Saved',danger:'If you or someone is in danger right now, call 112 (Police), 181 (Women), 1098 (Child) before filling this form.',disc:'niri.ai is a drafting aid, not legal advice. Sections are suggestions from a reference list — have a lawyer or the police verify them. Your answers are sent to an AI service to write the letter; avoid sharing Aadhaar, passwords or OTPs.',where:'Where to file & what next',mic:'Speak',redo:'Back to answers',rlang:'Report language',regen:'Regenerate'},
+hi:{home:'होम',newc:'+ नई शिकायत',hist:'इस डिवाइस पर सेव',org:'संस्था लेटरहेड',title:'पूरी, औपचारिक और कानूनी रूप से सही शिकायत लिखें।',lead:'चुनें कि शिकायत कहाँ करनी है। niri.ai एक-एक सवाल पूछता है, कमियाँ पकड़ता है, नए भारतीय कानून (BNS / BNSS) से ड्राफ्ट बनाता है और बताता है कि कहाँ जमा करें और आगे क्या करें।',pick:'शिकायत किसके पास करनी है?',why:'सामान्य चैटबॉट की जगह niri.ai क्यों?',next:'आगे',back:'पीछे',skip:'छोड़ें',review:'अपने जवाब जाँचें',smart:'AI कमी जाँच',draft:'शिकायत ड्राफ्ट करें',drafting:'ड्राफ्ट बन रहा है…',pdf:'PDF सेव / प्रिंट',copy:'कॉपी',wa:'WhatsApp पर भेजें',empty:'अभी कोई शिकायत सेव नहीं है।',upl:'फोटो अपलोड',cam:'फोटो खींचें',desc:'फोटो का विवरण',of:'में से',saved:'सेव हो गया',danger:'अगर आप या कोई खतरे में है तो पहले 112 (पुलिस), 181 (महिला), 1098 (बाल) पर कॉल करें।',disc:'niri.ai सिर्फ ड्राफ्टिंग सहायक है, कानूनी सलाह नहीं। धाराएँ संदर्भ सूची से सुझाई गई हैं, वकील या पुलिस से सत्यापित करवाएँ। आपके जवाब पत्र लिखने के लिए AI सेवा को भेजे जाते हैं; आधार, पासवर्ड या OTP न लिखें।',where:'कहाँ जमा करें और आगे क्या',mic:'बोलें',redo:'जवाबों पर वापस',rlang:'रिपोर्ट की भाषा',regen:'दोबारा बनाएँ'}
+};
+// ---- Question bank (bilingual) ----
+const Q=(k,en,hi,h,o)=>({k,en,hi,h:h||'',opt:o});
+const COMMON=[
+Q('name','Your full name?','आपका पूरा नाम?'),
+Q('contact','Phone number and full address?','फोन नंबर और पूरा पता?'),
+Q('to','Addressed to (designation + office/institution)?','किसे संबोधित है (पद + कार्यालय/संस्था)?','e.g. Station House Officer, PS Sigra, Varanasi / Principal, XYZ College'),
+Q('accused','Person(s) complained against: name, address or description?','जिनके विरुद्ध शिकायत है: नाम, पता या हुलिया?','If unknown, describe: age, height, clothes, vehicle number, phone/UPI/account ID'),
+Q('when','Date and time of the incident?','घटना की तारीख और समय?','If it happened many times, give first and latest dates'),
+Q('where','Exact place of the incident?','घटना का ठीक स्थान?','Area, landmark, or website/app/number if online'),
+Q('story','Describe what happened in order, step by step.','क्या हुआ, क्रम से विस्तार में बताएँ।','Who did what, what was said, any threat or loss. Facts only; your own words are fine (Hindi/Hinglish OK).'),
+Q('loss','What loss or harm did you suffer? (money, injury, mental harassment, lost item)','आपको क्या नुकसान हुआ? (पैसा, चोट, मानसिक उत्पीड़न, सामान)','Amounts, transaction IDs, medical details'),
+Q('wit','Any witnesses? Names and contacts.','कोई गवाह? नाम और संपर्क।'),
+Q('ev','What evidence do you have? (messages, bills, CCTV, call records, medical papers)','आपके पास क्या सबूत हैं? (मैसेज, बिल, CCTV, कॉल रिकॉर्ड, मेडिकल)'),
+Q('photos','Add photos / screenshots as evidence.','सबूत के तौर पर फोटो / स्क्रीनशॉट जोड़ें।','Optional. Add a short description under each photo.','photos'),
+Q('prior','Did you complain earlier anywhere? Date and result.','क्या पहले कहीं शिकायत की? तारीख और नतीजा।'),
+Q('relief','What action do you want?','आप क्या कार्रवाई चाहते हैं?','e.g. Register FIR, arrest, refund, disciplinary action, protection')];
+const EXTRA={
+cyber:[Q('amt','Amount lost, transaction IDs, bank/UPI used, and time of fraud?','गंवाई राशि, ट्रांजैक्शन ID, बैंक/UPI और समय?'),Q('plat','Website/app/phone number/social profile used by the fraudster?','ठग ने कौन सी वेबसाइट/ऐप/नंबर/प्रोफ़ाइल इस्तेमाल की?')],
+college:[Q('role','Your course, year, roll number and department?','आपका कोर्स, वर्ष, रोल नंबर और विभाग?'),Q('rule','Which college rule/policy do you think was violated?','आपके अनुसार कॉलेज का कौन सा नियम टूटा?')],
+hr:[Q('hrole','Your designation, employee ID and department?','आपका पद, कर्मचारी ID और विभाग?'),Q('rep','Reporting manager / who was informed internally earlier?','रिपोर्टिंग मैनेजर / पहले अंदर किसे बताया?')],
+consumer:[Q('prod','Product/service, seller name, bill number, amount paid and date?','प्रोडक्ट/सेवा, विक्रेता, बिल नंबर, भुगतान राशि और तारीख?'),Q('notice','Did you complain to the seller / helpline (1915)? Reply received?','क्या विक्रेता/हेल्पलाइन (1915) को बताया? जवाब?')]};
+const TYPES={
+police:{n:['Police / FIR','पुलिस / FIR'],d:['Theft, assault, threats, cheating, harassment','चोरी, मारपीट, धमकी, धोखाधड़ी, उत्पीड़न'],q:[]},
+cyber:{n:['Cyber crime','साइबर अपराध'],d:['Online fraud, UPI scam, fake profile, blackmail','ऑनलाइन ठगी, UPI स्कैम, फेक प्रोफ़ाइल, ब्लैकमेल'],q:EXTRA.cyber},
+college:{n:['College / University','कॉलेज / विश्वविद्यालय'],d:['Ragging, harassment, fee, exam or staff issue','रैगिंग, उत्पीड़न, फीस, परीक्षा या स्टाफ'],q:EXTRA.college},
+hr:{n:['Workplace / HR / ICC','कार्यस्थल / HR / ICC'],d:['Harassment, discrimination, salary, misconduct','उत्पीड़न, भेदभाव, वेतन, दुर्व्यवहार'],q:EXTRA.hr},
+consumer:{n:['Consumer','उपभोक्ता'],d:['Defective product, refund, deficient service','खराब सामान, रिफंड, खराब सेवा'],q:EXTRA.consumer},
+other:{n:['Other authority','अन्य प्राधिकरण'],d:['Bank, municipal, society, government office','बैंक, नगर निगम, सोसायटी, सरकारी दफ्तर'],q:[]}};
+// ---- Guidance per authority (verified helplines/portals) ----
+const GUIDE={
+police:['Go to the police station of the area, or any station (Zero FIR is allowed under BNSS s.173). Ask for a free copy of the FIR.','Carry: 2 printed copies, ID proof, evidence copies. Keep the originals.','If the police refuse to register, send the same complaint in writing/post to the Superintendent of Police (BNSS s.173(4)); you may also apply to the Magistrate (BNSS s.175(3)).','Emergency: 112. Women: 181. Child: 1098.'],
+cyber:['Report immediately at cybercrime.gov.in or call 1930 (money lost: first hours matter most).','Inform your bank in writing to freeze/hold the transaction; take its acknowledgement.','Keep screenshots, URLs, transaction IDs, call logs. Do not delete chats.','Then submit this letter at the cyber cell / nearest police station and ask for an FIR copy.'],
+college:['Submit to the Principal/Registrar and take a signed, dated receiving copy.','Sexual harassment: file with the Internal Committee (ICC) under the POSH Act 2013. Ragging: Anti-Ragging helpline 1800-180-5522 / antiragging.in.','If no action, escalate to the University / UGC grievance cell, and for crimes to the police.','Keep a copy of all emails and replies.'],
+hr:['Submit to HR/ICC by email and in writing; keep the acknowledgement.','Sexual harassment: ICC must be approached within 3 months of the incident (POSH Act 2013); you may also use the SHe-Box portal.','For unpaid wages, approach the Labour Commissioner; for crimes, the police.','Avoid sharing the complaint on social media.'],
+consumer:['Send this as a legal notice/complaint to the seller first and keep proof of delivery.','Call National Consumer Helpline 1915 or use the NCH portal / app.','If unresolved, file at the District Consumer Commission online at e-Daakhil (Consumer Protection Act 2019).','Attach bills, warranty cards and chats.'],
+other:['Submit in writing and take a dated receiving copy.','If there is no reply in 15–30 days, send a reminder and escalate to the next senior authority.','Use the CPGRAMS portal (pgportal.gov.in) for government departments; RTI can be used to get status.','Keep proof of every submission.']};
+// ---- Verified reference list fed to the AI (BNS/BNSS/IT Act). Always verify. ----
+const LAW=`BNS 2023 (in force 1 July 2024) reference list - use ONLY these sections, never invent others:
+Theft 303(2); Snatching 304; Extortion 308; Robbery 309; Criminal breach of trust 316; Cheating 318; Forgery 336; Mischief 324; Criminal trespass 329; Hurt 115(2); Grievous hurt 117; Wrongful restraint 126; Wrongful confinement 127; Criminal force/assault 131; Kidnapping 137; Assault to outrage modesty of woman 74; Sexual harassment 75; Voyeurism 77; Stalking 78; Word/gesture insulting modesty of woman 79; Cruelty by husband/relatives 85; Criminal intimidation 351; Insult to provoke breach of peace 352; Defamation 356; Rash driving 281; Abetment of suicide 108.
+BNSS 2023: FIR/Zero FIR 173; refusal -> Superintendent of Police 173(4); Magistrate 175(3).
+IT Act 2000: 66C identity theft; 66D cheating by personation using computer resource; 66E privacy violation; 67 obscene material. Other: POSH Act 2013 (ICC), Consumer Protection Act 2019, Anti-ragging UGC Regulations 2009.`;
+const DANGER=/(kill|murder|rape|suicide|die|threat|acid|bomb|gun|knife|मार डाल|जान से|बलात्कार|आत्महत्या|धमकी|चाकू|तेजाब)/i;
+
+Object.assign(T.en,{hello:'How can I help with your complaint?',sub:'Choose who you are complaining to. I will ask one question at a time, then draft a formal complaint using current Indian law.',ph:'Type your answer…',intro:'I will help you draft a complaint for: ',sum:'I have everything I need. You can run an AI gap check first, or draft the complaint now.',ready:'Your complaint is ready. You can edit the text, change the report language, or save it as a PDF.',foot:'niri.ai can make mistakes. Have a lawyer or the police verify the sections.',cont:'Continue',edit:'Edit',doc:'Complaint draft'});
+Object.assign(T.hi,{hello:'आपकी शिकायत में मैं कैसे मदद करूँ?',sub:'चुनें कि शिकायत किसके पास करनी है। मैं एक-एक सवाल पूछूँगा, फिर नए भारतीय कानून से औपचारिक शिकायत ड्राफ्ट करूँगा।',ph:'अपना जवाब लिखें…',intro:'मैं इस शिकायत के ड्राफ्ट में मदद करूँगा: ',sum:'सारी जानकारी मिल गई। पहले AI कमी जाँच चला सकते हैं, या अभी शिकायत ड्राफ्ट करें।',ready:'आपकी शिकायत तैयार है। आप टेक्स्ट बदल सकते हैं, रिपोर्ट की भाषा चुन सकते हैं या PDF सेव कर सकते हैं।',foot:'niri.ai से गलती हो सकती है। धाराएँ वकील या पुलिस से सत्यापित करवाएँ।',cont:'जारी रखें',edit:'बदलें',doc:'शिकायत ड्राफ्ट'});
+Object.assign(T.en,{rlang:'Report language',regen:'Regenerate'});Object.assign(T.hi,{rlang:'रिपोर्ट की भाषा',regen:'दोबारा बनाएँ'});
+Object.assign(T.en,{free:'Tell me what happened in your own words. Any language is fine, spelling mistakes are fine, and you can use the 🎤 voice button.',freeh:'I will find the right authority, fill in the details I can, and ask only for what is missing.',freep:'Tell me what happened…',got:'I understood this as: ',notsure:'Not sure where to start? Just tell me what happened',notsured:'Speak or type in your own words. I will pick the right authority and ask only what is missing.',idk:"I don't know"});
+Object.assign(T.hi,{free:'आपके साथ क्या हुआ, अपने शब्दों में बताइए। किसी भी भाषा में, गलतियाँ चलेंगी, 🎤 से बोल भी सकते हैं।',freeh:'मैं सही अधिकारी पहचानूँगा, जो जानकारी मिलेगी भर दूँगा और सिर्फ़ बची हुई जानकारी पूछूँगा।',freep:'क्या हुआ, बताइए…',got:'मैंने इसे ऐसे समझा: ',notsure:'समझ नहीं आ रहा कहाँ से शुरू करें? बस बताइए क्या हुआ',notsured:'अपने शब्दों में बोलें या लिखें। मैं सही प्राधिकरण चुनूँगा और सिर्फ़ बची जानकारी पूछूँगा।',idk:'मुझे नहीं पता'});
+const EXM={name:'e.g. Ramesh Kumar',contact:'e.g. 98765 43210, House 12, Lanka, Varanasi 221005',to:'e.g. The Station House Officer, Police Station Sigra, Varanasi',accused:'e.g. Suresh Yadav, shop near Lanka gate. Or: unknown man, about 30 years, red shirt, bike UP65 AB 1234',when:'e.g. 10 December 2026, around 8 PM',where:'e.g. Near Assi Ghat, Varanasi',story:'e.g. On 10 Dec at 8 PM I was walking home when two men on a bike snatched my phone and threatened me.',loss:'e.g. Phone worth Rs 15,000, small injury on my hand',wit:'e.g. Shopkeeper Mohan, 98xxxxxx10. Or: None',ev:'e.g. Phone bill, CCTV nearby, call records',prior:'e.g. No. Or: Called 112 on 11 Dec',relief:'e.g. Register FIR and recover my phone'};
+const LN={en:{n:'English',p:'English',v:'en-IN'},hi:{n:'हिन्दी',p:'Hindi (Devanagari script)',v:'hi-IN'},bn:{n:'বাংলা',p:'Bengali (Bengali script)',v:'bn-IN'},ta:{n:'தமிழ்',p:'Tamil (Tamil script)',v:'ta-IN'},te:{n:'తెలుగు',p:'Telugu (Telugu script)',v:'te-IN'},mr:{n:'मराठी',p:'Marathi (Devanagari script)',v:'mr-IN'},gu:{n:'ગુજરાતી',p:'Gujarati (Gujarati script)',v:'gu-IN'},kn:{n:'ಕನ್ನಡ',p:'Kannada (Kannada script)',v:'kn-IN'},ml:{n:'മലയാളം',p:'Malayalam (Malayalam script)',v:'ml-IN'},pa:{n:'ਪੰਜਾਬੀ',p:'Punjabi (Gurmukhi script)',v:'pa-IN'},or:{n:'ଓଡ଼ିଆ',p:'Odia (Odia script)',v:'or-IN'},as:{n:'অসমীয়া',p:'Assamese (Assamese script)',v:'as-IN'},ur:{n:'اردو',p:'Urdu (Urdu script)',v:'ur-IN'}};
+let L=localStorage.getItem('lawx_lang')||'en',S=null,busy=false,gaps='',editI=null,TR={};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2400)}
+const t=k=>TR[k]||(T[L]&&T[L][k])||T.en[k];
+const qt=q=>L==='en'?q.en:L==='hi'?q.hi:(TR['q.'+q.k]||q.en);
+const qh=q=>[TR['h.'+q.k]||q.h,EXM[q.k]?(TR['x.'+q.k]||EXM[q.k]):''].filter(Boolean).join('\n');
+const tn=k=>L==='en'?TYPES[k].n[0]:L==='hi'?TYPES[k].n[1]:(TR['tn.'+k]||TYPES[k].n[0]);
+const td=k=>L==='en'?TYPES[k].d[0]:L==='hi'?TYPES[k].d[1]:(TR['td.'+k]||TYPES[k].d[0]);
+const tg=(k,i)=>(L!=='en'&&TR['g.'+k+'.'+i])||GUIDE[k][i];
+const qsOf=c=>[...COMMON.slice(0,4),...(TYPES[c.type].q||[]),...COMMON.slice(4)],qs=()=>qsOf(S);
+const repLang=()=>(S.rl==='en'||L==='en')?'English':LN[L].p;
+const rlSel=()=>`<div class="chips" style="align-items:center"><b style="font-size:.88rem">${t('rlang')}:</b><select class="sel" onchange="S.rl=this.value;save()"><option value="en" ${S.rl==='en'?'selected':''}>English</option>${L!=='en'?`<option value="sel" ${S.rl!=='en'?'selected':''}>${LN[L].n}</option>`:''}</select></div>`;
+async function ai(p){const r=await puter.ai.chat(p);return String((r&&r.message&&r.message.content)||r).trim()}
+async function loadTR(code){TR={};if(code==='en')return;const ck='niri_tr3_'+code;
+ try{const c=localStorage.getItem(ck);if(c){TR=JSON.parse(c);return}}catch(e){}
+ const all=COMMON.concat(...Object.values(EXTRA)),src={};
+ if(code!=='hi'){Object.assign(src,T.en);all.forEach(q=>src['q.'+q.k]=q.en);for(const k in TYPES){src['tn.'+k]=TYPES[k].n[0];src['td.'+k]=TYPES[k].d[0]}}
+ else{['rlang','regen'].forEach(k=>{})}
+ all.forEach(q=>{if(q.h)src['h.'+q.k]=q.h;if(EXM[q.k])src['x.'+q.k]=EXM[q.k]});for(const k in GUIDE)GUIDE[k].forEach((x,i)=>src['g.'+k+'.'+i]=x);
+ toast('Translating to '+LN[code].n+'…');
+ try{const r=await ai('Translate every value of this JSON object into '+LN[code].p+'. Keep keys identical. Keep numbers, helpline numbers, website names, section numbers and names like BNS, BNSS, FIR, ICC, POSH, niri.ai unchanged. Reply with ONLY valid JSON.\n'+JSON.stringify(src));
+  TR=JSON.parse(r.slice(r.indexOf('{'),r.lastIndexOf('}')+1));localStorage.setItem(ck,JSON.stringify(TR))}catch(e){TR={};toast('Could not translate now – showing English')}}
+const load=()=>{try{return JSON.parse(localStorage.getItem('lawx_h')||'[]')}catch(e){return[]}};
+function save(){if(!S)return;S.u=Date.now();const h=load().filter(x=>x.id!==S.id);h.unshift(S);try{localStorage.setItem('lawx_h',JSON.stringify(h.slice(0,30)))}catch(e){toast('Storage full – remove old chats')}}
+async function setLang(l){L=l;localStorage.setItem('lawx_lang',l);if(S)S.lang=l;await loadTR(l);render()}
+function tgl(){const b=$('#sb');b.classList.toggle(innerWidth<=820?'open':'hide')}
+function newC(){S=null;editI=null;gaps='';$('#sb').classList.remove('open');render()}
+function start(type){S={id:'c'+Date.now(),type:type==='auto'?'police':type,auto:type==='auto',lang:L,rl:L==='en'?'en':'sel',a:{},ph:[],step:0,stage:type==='auto'?'free':'ask',letter:'',u:Date.now()};gaps='';editI=null;save();render()}
+async function openC(id){S=load().find(x=>x.id===id);gaps='';editI=null;$('#sb').classList.remove('open');if(S.lang&&S.lang!==L){L=S.lang;await loadTR(L)}render()}
+function delC(id,e){e.stopPropagation();localStorage.setItem('lawx_h',JSON.stringify(load().filter(x=>x.id!==id)));if(S&&S.id===id)S=null;render()}
+const A=h=>`<div class="m a"><div class="av">⚖</div><div class="b">${h}</div></div>`,U=(h,i)=>`<div class="m u"><div class="b">${h}</div>${i!=null?`<button class="ed" onclick="editA(${i})" aria-label="${t('edit')}">✎</button>`:''}</div>`;
+const dots='<div class="m a"><div class="av">⚖</div><div class="b"><span class="dots"><i></i><i></i><i></i></span></div></div>';
+function welcome(){return `<div class="wel"><div class="wl">⚖</div><h1>${t('hello')}</h1><p>${t('sub')}</p><div class="cards"><button class="auto" onclick="start('auto')"><b>✨ ${t('notsure')}</b><span>${t('notsured')}</span></button>${Object.keys(TYPES).map(k=>`<button onclick="start('${k}')"><b>${tn(k)}</b><span>${td(k)}</span></button>`).join('')}</div>
+<details class="why"><summary>${t('why')}</summary><table><tr><th></th><th>ChatGPT / Claude</th><th>niri.ai</th></tr><tr><td>Start</td><td>Blank box, user must know what to ask</td><td>Asks one question at a time, finds gaps</td></tr><tr><td>Law</td><td>May quote old IPC or invent sections</td><td>Limited to a BNS / BNSS / IT Act reference list, flagged "verify"</td></tr><tr><td>Authority</td><td>Generic letter</td><td>Police, cyber, college/ICC, HR, consumer: own fields and next steps</td></tr><tr><td>Output</td><td>Text to copy and format</td><td>Print-ready letter with letterhead and evidence annexure, 13 languages</td></tr><tr><td>After</td><td>Nothing</td><td>Where to file, FIR refused? next steps</td></tr><tr><td>B2B</td><td>Cannot be deployed as a controlled tool</td><td>White-label letterhead for colleges, HR, NGOs, legal-aid and police help-desks</td></tr></table></details></div>`}
+function chatHTML(){if(!S)return welcome();const Q=qs(),st=S.stage;let h=S.auto?A(esc(t('free'))+`<div class="hint">${esc(t('freeh'))}</div>`)+(S.free?U(esc(S.free)):'')+(st==='free'?'':A(esc(t('got'))+'<b>'+esc(tn(S.type))+'</b>')):A(esc(t('intro'))+'<b>'+esc(tn(S.type))+'</b>');if(st==='free')return h;
+ if(DANGER.test(Object.values(S.a).join(' ')))h+=`<div class="m a"><div class="av" style="background:var(--red)">!</div><div class="b alert">${t('danger')}</div></div>`;
+ const upto=st==='ask'?S.step:Q.length;
+ for(let i=0;i<upto;i++){const q=Q[i];h+=A(esc(qt(q)));h+=q.opt?(S.ph.length?U('📎 '+S.ph.length):''):U(esc(S.a[q.k]||'—'),i)}
+ if(st==='ask'){const q=Q[S.step];h+=A(`<b>${esc(qt(q))}</b>${qh(q)?`<div class="hint">${esc(qh(q))}</div>`:''}<div class="chips">${q.opt?`<button class="pri" onclick="nextQ()">${t('cont')} →</button>`:`<button onclick="idk()">${t('idk')}</button><button onclick="nextQ()">${t('skip')}</button>`}</div>`)}
+ if(st==='review'||st==='done'){h+=A(esc(t('sum'))+(gaps?`<div class="gap">${esc(gaps)}</div>`:'')+(st==='review'?rlSel()+`<div class="chips"><button onclick="gapCheck()">🔍 ${t('smart')}</button><button class="pri" onclick="draft()">${t('draft')}</button></div>`:''))}
+ if(st==='done'){const g=GUIDE[S.type].map((x,i)=>`<li>${esc(tg(S.type,i))}</li>`).join('');
+  h+=A(esc(t('ready'))+`<div class="doc"><div class="dh"><span>📄 ${t('doc')}</span><span class="ac"><button onclick="navigator.clipboard.writeText(S.letter).then(()=>toast('✔'))">${t('copy')}</button><button onclick="open('https://wa.me/?text='+encodeURIComponent(S.letter))">${t('wa')}</button><button class="pri" onclick="doPrint()">${t('pdf')}</button></span></div><textarea id="letter" oninput="S.letter=this.value;save()">${esc(S.letter)}</textarea></div>${rlSel()}<div class="chips"><button onclick="draft()">↻ ${t('regen')}</button></div><div class="hint">${esc(t('disc'))}</div>`);
+  h+=A(`<b>${t('where')}</b><ul>${g}</ul>`)}
+ return h}
+function render(){$('#ul').innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');$('#ul').value=L;
+ $('#nb').textContent='＋ '+t('newc').replace(/^\+\s*/,'');$('#hh').textContent=t('hist');$('#oh').textContent=t('org');$('#ft').textContent=t('foot');
+ $('#col').innerHTML=chatHTML()+(busy?dots:'');
+ const h=load();$('#hist').innerHTML=h.length?h.map(c=>`<div class="hi ${S&&S.id===c.id?'on':''}" onclick="openC('${c.id}')"><span>${esc((c.a.name?c.a.name+' · ':'')+tn(c.type))}</span><button onclick="delC('${c.id}',event)" aria-label="Delete">✕</button></div>`).join(''):`<div class="hint" style="padding:0 8px">${t('empty')}</div>`;
+ const on=S&&(S.stage==='ask'||S.stage==='free'||editI!=null)&&!busy,el=$('#in');el.disabled=!on;
+ el.placeholder=!S?t('pick'):editI!=null?t('edit')+': '+qt(qs()[editI]):S.stage==='free'?t('freep'):S.stage==='ask'?t('ph'):t('doc');
+ $('#sd').disabled=!on;$('#b1').disabled=$('#b2').disabled=!S;
+ $('#strip').innerHTML=S?S.ph.map((p,i)=>`<div class="th"><img src="${p.src}" alt=""><button onclick="S.ph.splice(${i},1);save();render()" aria-label="Remove">✕</button><input placeholder="${t('desc')}" value="${esc(p.d)}" oninput="S.ph[${i}].d=this.value" onchange="save()"></div>`).join(''):'';
+ const c=$('#chat'),d=$('.doc');if(S&&S.stage==='done'&&d&&!busy)d.scrollIntoView({block:'start'});else c.scrollTop=c.scrollHeight}
+function editA(i){editI=i;render();const el=$('#in');el.value=S.a[qs()[i].k]||'';el.focus();$('#sb').classList.remove('open')}
+function adv(){const Q=qs(),n=Q.length;do{S.step++}while(S.step<n&&!Q[S.step].opt&&S.a[Q[S.step].k]);if(S.step>=n){S.step=n-1;S.stage='review'}}
+function nextQ(){adv();save();render()}
+function idk(){S.a[qs()[S.step].k]='Not known';adv();save();render()}
+async function extract(v){busy=true;render();let o=null;
+ try{const r=await ai('You help a person with little writing experience file a complaint in India. Read their own words (any Indian language or Hinglish, may contain spelling mistakes).\nTEXT: '+v+'\n\nReturn ONLY valid JSON: {"type":"police|cyber|college|hr|consumer|other","answers":{...}}. In answers use only these keys, and only when the text clearly states the information (never guess, omit otherwise): name, contact, to, accused, when, where, story (rewrite as clear chronological facts), loss, wit, ev, prior, relief, amt, plat, role, hrole, rule, rep, prod, notice. Keep names and addresses as written; other values in the same language as the text.');o=JSON.parse(r.slice(r.indexOf('{'),r.lastIndexOf('}')+1))}catch(e){}
+ if(o&&TYPES[o.type])S.type=o.type;if(o&&o.answers)for(const k in o.answers){const x=o.answers[k];if(x&&typeof x==='string')S.a[k]=x}
+ if(!S.a.story)S.a.story=v;S.stage='ask';S.step=-1;adv();busy=false;save();render()}
+function send(){const el=$('#in'),v=el.value.trim();if(!S||busy)return;
+ if(editI!=null){if(!v)return;S.a[qs()[editI].k]=v;editI=null;el.value='';el.style.height='auto';save();render();return}
+ if(S.stage==='free'){if(!v)return;S.free=v;el.value='';el.style.height='auto';extract(v);return}if(S.stage!=='ask')return;const q=qs()[S.step];if(q.opt){nextQ();return}if(!v)return;S.a[q.k]=v;el.value='';el.style.height='auto';nextQ()}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Voice input not supported in this browser');const r=new R();r.lang=LN[L].v;r.onresult=e=>{const a=$('#in');a.value+=(a.value?' ':'')+e.results[0][0].transcript};r.start();toast('🎤 …')}
+function shrink(file){return new Promise(r=>{const fr=new FileReader();fr.onload=e=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.65))};im.src=e.target.result};fr.readAsDataURL(file)})}
+function facts(){return qs().filter(q=>!q.opt).map(q=>`- ${q.en}: ${S.a[q.k]||'Not provided'}`).join('\n')+'\n- Photo evidence: '+(S.ph.map((p,i)=>`Photo ${i+1}: ${p.d||'no description'}`).join('; ')||'None')}
+async function gapCheck(){busy=true;render();try{gaps=await ai(`You are an Indian legal complaint reviewer. Complaint type: ${TYPES[S.type].n[0]}.\nFacts given by the user:\n${facts()}\n\nList at most 6 SHORT bullet points of missing or vague details an officer/authority would need (dates, identity, amounts, proof, specific relief). Reply in ${LN[L].p}. Plain text, no markdown.`)}catch(e){gaps='AI unavailable. Check: exact date/time, accused identity, amounts, evidence list, clear relief.'}busy=false;render()}
+async function draft(){busy=true;render();
+ const p=`You are an expert Indian lawyer drafting a formal complaint. Authority type: ${TYPES[S.type].n[0]}.\n${LAW}\n\nIMPORTANT: The complainant may have little writing experience. Their answers may be informal, in Hinglish or another language, with spelling or grammar mistakes. Understand the meaning, correct the language, and present it in clear, formal, legally appropriate wording without changing or adding facts.\n\nFACTS:\n${facts()}\n\nWrite the complete letter in ${repLang()}, in plain text (no markdown symbols), with: To (designation/office), Date placeholder, Subject line, respectful salutation, numbered paragraphs stating facts in chronological order using only facts above (do not invent facts; write [to be filled] where information is missing), a Loss/Harm paragraph, Evidence list (Annexure A, B...), a Prayer for specific relief, an undertaking that the facts are true to the best of the complainant's knowledge, and a signature block with name and contact.\nThen add a separate heading "Suggested legal provisions (to be verified by a lawyer / police)" listing only relevant sections from the reference list above with one-line reasons. If none fits, say so. Never cite IPC/CrPC for incidents after 1 July 2024; for older incidents, mention the corresponding old IPC provision may apply.`;
+ try{S.letter=await ai(p)}catch(e){S.letter=fallback();toast('AI offline – basic template used')}
+ S.stage='done';busy=false;save();render()}
+function fallback(){const a=S.a;return `To,\n${a.to||'[Authority]'}\n\nDate: [__/__/____]\n\nSubject: Complaint against ${a.accused||'[accused]'} regarding incident dated ${a.when||'[date]'}\n\nRespected Sir/Madam,\n\nI, ${a.name||'[name]'}, residing at ${a.contact||'[address]'}, respectfully submit the following complaint.\n\n1. Incident: ${a.story||''}\n2. Date and place: ${a.when||''}, ${a.where||''}\n3. Persons complained against: ${a.accused||''}\n4. Loss/harm suffered: ${a.loss||''}\n5. Witnesses: ${a.wit||'None'}\n6. Evidence: ${a.ev||'As attached'}\n\nPrayer: ${a.relief||'Kindly take appropriate legal action.'}\n\nI declare that the above facts are true to the best of my knowledge.\n\nYours faithfully,\n${a.name||''}\n${a.contact||''}`}
+function doPrint(){const org=localStorage.getItem('lawx_org')||'';$('#print').innerHTML=(org?`<div class="lh">${esc(org)}</div>`:'')+`<pre>${esc(S.letter)}</pre>`+(S.ph.length?`<div class="ap"><b>Annexure: Photographic Evidence</b>${S.ph.map((p,i)=>`<p><img src="${p.src}"><br>Photo ${i+1}: ${esc(p.d||'')}</p>`).join('')}</div>`:'');setTimeout(()=>print(),150)}
+for(const id of['f1','f2'])$('#'+id).onchange=async e=>{if(!S)return;for(const f of e.target.files)S.ph.push({src:await shrink(f),d:''});e.target.value='';save();render()};
+$('#in').oninput=e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'};
+$('#in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+$('#org').value=localStorage.getItem('lawx_org')||'';render();loadTR(L).then(render);
+</script></body></html>
