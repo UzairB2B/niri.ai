@@ -37,6 +37,14 @@ input,textarea{width:100%;padding:11px 12px;border:1px solid var(--ln);border-ra
 .full{width:100%;margin-top:12px}#status{font-weight:700;margin-top:12px}
 footer{padding:20px 0;color:var(--mut);font-size:.75rem;text-align:center}
 .item{text-align:center}.item svg{width:100%;max-width:150px;height:110px}
+.cert{position:relative;border:2px solid var(--ac);border-radius:6px;padding:34px 20px 26px;margin:14px 0;text-align:center;background:#fff;box-shadow:0 12px 34px rgba(11,58,117,.12)}
+.cert.bad{border-color:var(--red)}
+.cert::before{content:"";position:absolute;inset:8px;border:1px solid var(--ln);pointer-events:none}
+.cr{position:absolute;width:28px;height:28px;border:3px solid #b08d3c}
+.cr.a{top:4px;left:4px;border-right:0;border-bottom:0}.cr.b{top:4px;right:4px;border-left:0;border-bottom:0}.cr.c{bottom:4px;left:4px;border-right:0;border-top:0}.cr.d{bottom:4px;right:4px;border-left:0;border-top:0}
+.seal{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:.72rem;text-transform:uppercase;transform:rotate(-8deg)}
+.cert.bad .seal{border-color:var(--red);color:var(--red)}
+.cid{font:700 1.05rem ui-monospace,Consolas,monospace;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -88,7 +96,15 @@ footer{padding:20px 0;color:var(--mut);font-size:.75rem;text-align:center}
 <!-- ===== Scan page (index.html?id=...) ===== -->
 <main id="scan" hidden>
   <h1>You found someone.<br>Thank you.</h1>
-  <p id="cardState" class="muted">Checking the card…</p>
+  <div class="cert" id="cert">
+    <i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i>
+    <div class="seal" id="seal">Checking</div>
+    <h2>niri.ai Safety ID</h2>
+    <p id="cardState" class="muted" role="status">Checking the card…</p>
+    <div class="muted" style="font-size:.75rem">Card ID</div>
+    <div class="cid" id="cardNo"></div>
+    <p style="margin:12px 0 0"><button class="btn" type="button" id="retry" hidden>↻ Check again</button></p>
+  </div>
   <button class="btn full" id="voiceBtn" type="button">🔊 Play voice message</button>
 
   <form id="form" class="box">
@@ -136,11 +152,12 @@ const CONFIG = {
 };
 
 const $ = id => document.getElementById(id);
-const cardId = new URLSearchParams(location.search).get("id");
+const cleanId = v => String(v || "").replace(/\s+/g, "").toUpperCase();
+const cardId = cleanId(new URLSearchParams(location.search).get("id"));
 
-async function api(body) {
+async function api(body, signal) {
   // text/plain avoids a CORS preflight, which Apps Script cannot answer
-  const res = await fetch(CONFIG.API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
+  const res = await fetch(CONFIG.API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body), signal});
   return res.json();
 }
 
@@ -170,18 +187,38 @@ function location_() {
   });
 }
 
+function showCard(seal, text, bad) {
+  $("seal").textContent = seal;
+  $("cardState").textContent = text;
+  $("cert").classList.toggle("bad", bad);
+}
+
+async function checkCard() {
+  showCard("Checking", "Checking the card…", false);
+  $("retry").hidden = true;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await api({action:"scan", id:cardId}, ctl.signal);
+    if (!r.ok) throw new Error(r.error);
+    if (r.valid && r.active) { showCard("✔ Verified", "This is a registered, active niri.ai card.", false); return; }
+    if (r.valid) showCard("Disabled", "This card has been disabled. Please call 112 for help.", true);
+    else { showCard("Not found", "This card is not registered. Please call 112.", true); }
+    $("form").hidden = true;
+  } catch (e) {
+    // a server or network fault is not the same as a bad card, so the form stays usable
+    showCard("Not checked", "Could not check the card now. You can still send your details, or call 112.", true);
+    $("retry").hidden = false;
+  } finally { clearTimeout(timer); }
+}
+
 function startScan() {
   $("scan").hidden = false;
   $("sb").hidden = true;
   $("menu").hidden = true;
 
-  api({action:"scan", id:cardId}).then(r => {
-    if (r.valid && r.active) $("cardState").textContent = "✅ This is a registered niri.ai card.";
-    else {
-      $("cardState").textContent = "This card is not active. Please call 112 for help.";
-      $("form").hidden = true;
-    }
-  }).catch(() => $("cardState").textContent = "Could not check the card. You can still send your details, or call 112.");
+  $("cardNo").textContent = cardId;
+  $("retry").onclick = checkCard;
+  checkCard();
 
   // Many phones block sound until the first tap, so try now and again on first touch
   speak();
