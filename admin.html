@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>niri.ai Admin</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sb:#f7f7f8;--ink:#1f2328;--mut:#6b7280;--muted:#6b7280;--ln:#e5e7eb;--line:#e5e7eb;--ac:#0b3a75;--brand:#0b3a75;--red:#b42318;--alert:#b42318}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font:16px/1.6 Inter,'Noto Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:flex;height:100vh;height:100dvh}.sp{flex:1}
+.sb{width:272px;background:var(--sb);border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:4px;padding:12px;flex-shrink:0;overflow:auto}
+.sb.hide{display:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;padding:6px 8px 12px}.brand small{font-weight:400;color:var(--mut);font-size:.72rem}
+.sh{margin:14px 8px 4px;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.nb{display:block;width:100%;padding:10px 12px;border:1px solid var(--ln);background:#fff;border-radius:10px;font:600 .9rem Inter,system-ui,sans-serif;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}.nb:hover{background:#eef0f2}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}.tb{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.tb small{color:var(--mut);font-size:.8rem}
+.scroll{flex:1;overflow-y:auto;padding:4px 16px 24px}.col{max-width:760px;margin:0 auto}
+.ic{width:36px;height:36px;border-radius:50%;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:inherit}.ic:hover{background:#e9ebee}
+@media(max-width:820px){.sb{position:fixed;inset:0 auto 0 0;z-index:20;transform:translateX(-100%);transition:.2s;visibility:hidden}.sb.open{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.25)}}
+[hidden]{display:none!important}
+.box{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:12px 0}
+h1{margin:0;font-size:1.3rem}h2{margin:0 0 8px;font-size:1.05rem}
+.btn{border:1px solid var(--ac);border-radius:18px;padding:7px 16px;font:600 .9rem Inter,system-ui,sans-serif;background:var(--ac);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--ln)}.btn.red{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.5}
+label{display:block;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:10px;font:inherit;margin-top:3px;background:#fff;color:var(--ink)}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.top{justify-content:space-between;margin-top:8px}
+.item{border:1px solid var(--ln);border-radius:12px;padding:14px;margin-top:10px}
+.item.new{border:2px solid var(--red);background:#fef3f2}
+.muted{color:var(--mut)}.err{color:var(--red);font-weight:700}
+canvas{max-width:100%;height:auto;border:1px solid var(--ln);border-radius:12px}
+.box{scroll-margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sb" id="sb" hidden><div class="brand">⚖ niri.ai<small>Admin</small><span class="sp"></span><button type="button" class="ic" onclick="tgl()" aria-label="Close sidebar">‹</button></div>
+<div class="sh">Admin</div><a class="nb" href="#alerts">🔔 Alerts</a><a class="nb" href="#personForm">➕ Register a person</a><a class="nb" href="#list">👥 Registered people</a>
+<div class="sh">Pages</div><a class="nb" href="index.html">🔎 People finder</a><a class="nb" href="complaint.html">📝 Complaint register</a></aside>
+<div class="mn"><div class="tb"><button type="button" class="ic" id="menu" hidden onclick="tgl()" aria-label="Menu">☰</button><b>niri.ai</b> <small>Admin</small></div>
+<div class="scroll"><div class="col">
+
+<form id="login" class="box" style="max-width:380px;margin:60px auto">
+  <h1>niri.ai Admin</h1>
+  <p class="muted">Sign in to manage cards and alerts.</p>
+  <label>Username <input id="user" autocomplete="username" required></label><br>
+  <label>Password <input id="pass" type="password" autocomplete="current-password" required></label><br>
+  <button class="btn">Sign in</button>
+  <p id="loginErr" class="err" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <div class="bar top">
+    <h1>niri.ai Admin</h1>
+    <div class="bar">
+      <button class="btn alt" id="notifyBtn">🔔 Enable notifications</button>
+      <button class="btn red" id="logout">Log out</button>
+    </div>
+  </div>
+
+  <div class="box" id="alerts">
+    <h2>Found-person alerts</h2>
+    <p class="muted">Call the finder and guide them to the nearest police station. <b>Do not share family details with the finder.</b> Give them to the police only, after checking the station by its official number.</p>
+    <div id="reports">Loading…</div>
+  </div>
+
+  <form class="box" id="personForm">
+    <h2 id="formTitle">Register a person</h2>
+    <input type="hidden" id="id">
+    <div class="fields">
+      <label>Full name * <input id="name" maxlength="80" required></label>
+      <label>Father's name * <input id="fatherName" maxlength="80" required></label>
+      <label>Mother's name <input id="motherName" maxlength="80"></label>
+      <label>Age <input id="age" type="number" min="0" max="120"></label>
+      <label>Gender <select id="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+      <label>Person's own number <input id="personPhone" type="tel" maxlength="15"></label>
+      <label>Family contact number * <input id="contactPhone" type="tel" maxlength="15" required></label>
+      <label>Alternate number <input id="altPhone" type="tel" maxlength="15"></label>
+      <label>Blood group <select id="bloodGroup"><option value="">Unknown</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+      <label>Home police station <input id="policeStation" maxlength="120"></label>
+      <label>Photo <input id="photoFile" type="file" accept="image/*"></label>
+    </div>
+    <p></p>
+    <label>Address * <textarea id="address" rows="2" maxlength="300" required></textarea></label>
+    <p></p>
+    <label>Medical notes <textarea id="medical" rows="2" maxlength="300" placeholder="Memory loss, diabetes, cannot speak…"></textarea></label>
+    <p><label style="font-weight:400"><input type="checkbox" id="consent" required style="width:auto"> The person or their guardian has agreed to this registration.</label></p>
+    <div class="bar">
+      <button class="btn" id="saveBtn">Save and generate QR card</button>
+      <button class="btn alt" type="reset">Clear</button>
+      <span id="saveMsg" class="err" role="status"></span>
+    </div>
+  </form>
+
+  <div class="box" id="cardBox" hidden>
+    <h2>Identity card</h2>
+    <canvas id="card" width="1012" height="638"></canvas>
+    <p class="bar"><button class="btn" id="download">Download PNG</button><button class="btn alt" id="qrOnly">QR only (for jewellery)</button><button class="btn alt" id="print">Print</button></p>
+    <p class="muted">Scan link: <a id="scanLink" target="_blank" rel="noopener"></a></p>
+  </div>
+
+  <div class="box" id="list">
+    <h2>Registered people</h2>
+    <input id="search" placeholder="Search by name, father's name, number or card ID" aria-label="Search">
+    <div id="people"></div>
+  </div>
+</div>
+</div></div></div></div>
+
+<script>
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbzYhJuzHeKlmSpw2TRDNSkWzquUwEewpWGnnsT_nne4zKAu4MSNLF3jVvPky837767JEA/exec",
+  SITE_URL: "https://uzairb2b.github.io/niri/index.html"   // leave empty to use the folder this page is in, e.g. https://uzairb2b.github.io/niri/index.html
+};
+
+const $ = id => document.getElementById(id);
+function tgl(){document.getElementById('sb').classList.toggle(innerWidth<=820?'open':'hide')}
+$('sb').addEventListener('click', e => { if (e.target.closest('a')) $('sb').classList.remove('open'); });
+const FIELDS = ["id","name","fatherName","motherName","age","gender","personPhone","contactPhone","altPhone","bloodGroup","policeStation","address","medical"];
+let token = "", people = [], reports = [], statuses = [], seen = null, timer = null, photo = "", polling = false, audio = null;
+try { token = sessionStorage.getItem("niri_token") || ""; } catch (e) {}
+
+async function api(body) {
+  const res = await fetch(CONFIG.API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({...body, token})});
+  const data = await res.json();
+  if (data.error === "AUTH") { signOut(); throw new Error("Session ended. Please sign in again."); }
+  if (!data.ok) throw new Error(data.error);
+  return data;
+}
+
+// builds DOM nodes with textContent only, so submitted text can never run as code
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(k => k !== null && k !== ""));
+  return n;
+}
+
+/* ---------- login ---------- */
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  $("loginErr").textContent = "";
+  try {
+    const r = await api({action:"login", user:$("user").value, password:$("pass").value});
+    token = r.token;
+    try { sessionStorage.setItem("niri_token", token); } catch (e) {}
+    $("pass").value = "";
+    start();
+  } catch (err) {
+    $("loginErr").textContent = err instanceof TypeError ? "Cannot reach the server. Check API_URL." : err.message;
+  }
+};
+
+function signOut() {
+  token = ""; seen = null; people = []; reports = [];
+  try { sessionStorage.removeItem("niri_token"); } catch (e) {}
+  clearInterval(timer);
+  $("people").replaceChildren(); $("reports").replaceChildren();
+  $("personForm").reset(); $("cardBox").hidden = true;
+  $("app").hidden = true; $("login").hidden = false; $("sb").hidden = true; $("menu").hidden = true;
+}
+$("logout").onclick = async () => { try { await api({action:"logout"}); } catch (e) {} signOut(); };
+
+async function start() {
+  $("login").hidden = true; $("app").hidden = false; $("sb").hidden = false; $("menu").hidden = false;
+  try { await loadPeople(); await poll(); } catch (e) { $("reports").textContent = e.message; }
+  clearInterval(timer);
+  if (token) timer = setInterval(() => poll().catch(() => {}), 20000);
+}
+
+async function loadPeople() {
+  people = (await api({action:"list"})).people;
+  renderPeople();
+}
+
+/* ---------- alerts ---------- */
+$("notifyBtn").onclick = async () => {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  beep();
+  if (!("Notification" in window)) return $("notifyBtn").textContent = "Sound on";
+  const p = await Notification.requestPermission();
+  $("notifyBtn").textContent = p === "granted" ? "🔔 Notifications on" : "Sound on (notifications blocked)";
+};
+
+function beep() {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = 880; g.gain.value = .2;
+  o.connect(g).connect(audio.destination);
+  o.start(); o.stop(audio.currentTime + .6);
+}
+
+function alertAdmin(r) {
+  beep();
+  const text = `${r.finderName} (${r.finderPhone}) reports a found person`;
+  document.title = "🔴 " + text;
+  try {
+    if (window.Notification && Notification.permission === "granted")
+      new Notification("niri.ai alert", {body:text, tag:r.reportId, requireInteraction:true});
+  } catch (e) {}   // some mobile browsers do not allow this; email still arrives
+}
+
+async function poll() {
+  if (polling) return;
+  polling = true;
+  try {
+    const r = await api({action:"reports"});
+    statuses = r.statuses; reports = r.reports;
+    if (seen) reports.filter(x => !seen.has(x.reportId)).forEach(alertAdmin);
+    seen = new Set(reports.map(x => x.reportId));
+    // do not redraw while the admin is typing a note
+    if (!$("reports").contains(document.activeElement)) renderReports();
+  } finally { polling = false; }
+}
+
+function renderReports() {
+  if (!reports.length) return $("reports").replaceChildren(el("p", {className:"muted", textContent:"No alerts yet."}));
+  $("reports").replaceChildren(...reports.map(r => {
+    const p = people.find(x => x.id === r.cardId);
+    const status = el("select", {}, ...statuses.map(s => el("option", {textContent:s, selected:s === r.status})));
+    const notes = el("textarea", {rows:2, value:r.notes, placeholder:"Police station, officer name, notes"});
+    const save = el("button", {className:"btn", type:"button", textContent:"Update", onclick:async () => {
+      try {
+        await api({action:"updateReport", reportId:r.reportId, status:status.value, notes:notes.value});
+        save.blur(); document.title = "niri.ai Admin"; await poll();
+      } catch (e) { alert(e.message); }
+    }});
+    return el("div", {className:"item" + (r.status === "New" ? " new" : "")},
+      el("b", {textContent:`${p ? p.name : r.cardId} reported found`}),
+      el("div", {className:"muted", textContent:r.time}),
+      el("div", {textContent:`Finder: ${r.finderName}, ${r.finderPhone}`}),
+      r.message ? el("div", {textContent:"Message: " + r.message}) : "",
+      el("p", {className:"bar"},
+        el("a", {className:"btn red", href:"tel:+91" + r.finderPhone, textContent:"📞 Call finder"}),
+        r.lat ? el("a", {className:"btn alt", target:"_blank", rel:"noopener", href:`https://maps.google.com/?q=${encodeURIComponent(r.lat + "," + r.lng)}`, textContent:"📍 Map"}) : "",
+        p ? el("button", {className:"btn alt", type:"button", textContent:"Family details", onclick:() => edit(p)}) : ""),
+      status, notes, save);
+  }));
+}
+
+/* ---------- people ---------- */
+function renderPeople() {
+  const q = $("search").value.toLowerCase();
+  const found = people.filter(p => [p.name,p.fatherName,p.contactPhone,p.id].join(" ").toLowerCase().includes(q));
+  $("people").replaceChildren(...found.map(p => el("div", {className:"item"},
+    el("b", {textContent:p.name}),
+    el("div", {textContent:`Father: ${p.fatherName} · Family: ${p.contactPhone}`}),
+    el("div", {className:"muted", textContent:`${p.id} · ${p.active === "yes" ? "Active" : "Disabled"}`}),
+    el("div", {className:"bar"},
+      el("button", {className:"btn", type:"button", textContent:"QR card", onclick:() => showCard(p).catch(e => alert(e.message))}),
+      el("button", {className:"btn alt", type:"button", textContent:"Edit", onclick:() => edit(p)}),
+      el("button", {className:"btn red", type:"button", textContent:p.active === "yes" ? "Disable card" : "Enable card", onclick:async () => {
+        try { await api({action:"setActive", id:p.id, active:p.active !== "yes"}); await loadPeople(); }
+        catch (e) { alert(e.message); }
+      }})))));
+}
+$("search").oninput = renderPeople;
+
+function edit(p) {
+  $("personForm").reset();
+  FIELDS.forEach(f => $(f).value = p[f] || "");
+  photo = p.photo || "";
+  $("formTitle").textContent = "Details of " + p.name;
+  $("personForm").scrollIntoView({behavior:"smooth"});
+}
+
+$("personForm").onreset = () => { photo = ""; $("id").value = ""; $("formTitle").textContent = "Register a person"; $("saveMsg").textContent = ""; };
+
+// shrink the photo so that it fits in one sheet cell
+$("photoFile").onchange = async () => {
+  const file = $("photoFile").files[0];
+  if (!file) return;
+  try {
+    const img = await createImageBitmap(file);
+    const c = el("canvas", {width:240, height:300});
+    const s = Math.max(240 / img.width, 300 / img.height);
+    c.getContext("2d").drawImage(img, (240 - img.width * s) / 2, (300 - img.height * s) / 2, img.width * s, img.height * s);
+    let q = .85;
+    do { photo = c.toDataURL("image/jpeg", q); q -= .1; } while (photo.length > 45000 && q > .2);
+  } catch (e) { $("saveMsg").textContent = "That image could not be read. Use a JPG or PNG."; }
+};
+
+$("personForm").onsubmit = async e => {
+  e.preventDefault();
+  $("saveBtn").disabled = true; $("saveMsg").textContent = "Saving…";
+  try {
+    const person = {photo};
+    FIELDS.forEach(f => person[f] = $(f).value);
+    const saved = (await api({action:"save", person})).person;
+    $("personForm").reset();
+    await loadPeople();
+    await showCard(saved);
+  } catch (err) { $("saveMsg").textContent = err.message; }
+  $("saveBtn").disabled = false;
+};
+
+/* ---------- QR identity card (name and photo only, no family details) ---------- */
+function scanUrl(id) {
+  const base = CONFIG.SITE_URL || (/^https?:/.test(location.protocol) ? new URL("index.html", location.href).href : "");
+  if (!/^https?:\/\//.test(base) || base.includes("script.google.com"))
+    throw new Error("Saved, but no QR yet: set SITE_URL to your website's index.html address (not the script.google.com link), or open admin.html from GitHub Pages.");
+  return base.split("?")[0] + "?id=" + encodeURIComponent(id);
+}
+
+function loadImage(src) {
+  return new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
+}
+
+async function showCard(p) {
+  if (!window.QRCode) return alert("QR library did not load. Check your internet and reload.");
+  const holder = el("div");
+  new QRCode(holder, {text:scanUrl(p.id), width:360, height:360, correctLevel:QRCode.CorrectLevel.M});
+  const qr = holder.querySelector("canvas");
+  const c = $("card"), g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0,0,1012,638);
+  g.fillStyle = "#0b3a75"; g.fillRect(0,0,1012,120);
+  g.fillStyle = "#fff"; g.font = "bold 58px system-ui,sans-serif"; g.fillText("niri.ai", 40, 80);
+  g.font = "28px system-ui,sans-serif"; g.textAlign = "right"; g.fillText("SAFETY ID CARD", 972, 74); g.textAlign = "left";
+  g.fillStyle = "#e4e0d6"; g.fillRect(40,160,240,300);
+  if (p.photo) { try { g.drawImage(await loadImage(p.photo), 40,160,240,300); } catch (e) {} }
+  g.fillStyle = "#0b3a75"; g.font = "bold 40px system-ui,sans-serif"; g.fillText(p.name, 310, 200, 300);
+  g.font = "28px system-ui,sans-serif";
+  g.fillText("ID: " + p.id, 310, 260, 300);
+  if (p.bloodGroup) g.fillText("Blood: " + p.bloodGroup, 310, 305, 300);
+  g.drawImage(qr, 620, 150, 350, 350);
+  g.fillStyle = "#c62828"; g.fillRect(0,528,1012,110);
+  g.fillStyle = "#fff"; g.textAlign = "center";
+  g.font = "bold 36px system-ui,sans-serif"; g.fillText("FOUND ME? SCAN THE QR CODE", 506, 575);
+  g.font = "28px system-ui,sans-serif"; g.fillText("मुझे घर पहुँचाने में मदद करें · Emergency 112", 506, 617);
+  g.textAlign = "left";
+  $("scanLink").textContent = $("scanLink").href = scanUrl(p.id);
+  $("cardBox").dataset.id = p.id;
+  $("cardBox").hidden = false;
+  $("cardBox").scrollIntoView({behavior:"smooth"});
+}
+
+$("download").onclick = () => el("a", {href:$("card").toDataURL("image/png"), download:`niri-card-${$("cardBox").dataset.id}.png`}).click();
+
+$("qrOnly").onclick = () => {
+  const holder = el("div"), id = $("cardBox").dataset.id;
+  new QRCode(holder, {text:scanUrl(id), width:1000, height:1000, correctLevel:QRCode.CorrectLevel.M});
+  const out = el("canvas", {width:1120, height:1120}), g = out.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0,0,1120,1120);
+  g.drawImage(holder.querySelector("canvas"), 60, 60);
+  el("a", {href:out.toDataURL("image/png"), download:`niri-qr-${id}.png`}).click();
+};
+
+$("print").onclick = () => {
+  const w = window.open("");
+  if (!w) return alert("Allow pop-ups to print.");
+  const img = w.document.createElement("img");
+  img.style.width = "85.6mm";
+  img.onload = () => w.print();
+  img.src = $("card").toDataURL("image/png");
+  w.document.body.append(img);
+};
+
+if (token) start();
+</script>
+</body>
+</html>
